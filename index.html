@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDEN | Biomorphic Harmony System | 4090</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 300;
+            background: #0a0a0a;
+            color: #f5f5f0;
+            overflow: hidden;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* Organic Background */
+        .organic-gradient {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, 
+                rgba(13, 27, 18, 1) 0%,
+                rgba(8, 12, 10, 1) 40%,
+                rgba(3, 5, 4, 1) 100%);
+            opacity: 0;
+            animation: fadeIn 12s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Living Canvas */
+        #nature-canvas {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.3;
+        }
+
+        /* Main Container */
+        .harmony-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* Central Breathing Circle */
+        .breathing-core {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .breath-circle {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle at center,
+                rgba(147, 168, 145, 0.03) 0%,
+                rgba(147, 168, 145, 0.01) 50%,
+                transparent 100%);
+            animation: naturalBreathe 16s ease-in-out infinite;
+        }
+
+        @keyframes naturalBreathe {
+            0% { 
+                transform: scale(0.85);
+                opacity: 0.2;
+            }
+            25% { 
+                transform: scale(1.15);
+                opacity: 0.5;
+            }
+            35% {
+                transform: scale(1.12);
+                opacity: 0.45;
+            }
+            60% {
+                transform: scale(0.85);
+                opacity: 0.2;
+            }
+            100% { 
+                transform: scale(0.85);
+                opacity: 0.2;
+            }
+        }
+
+        .breath-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 1px solid rgba(147, 168, 145, 0.1);
+            animation: ringExpand 16s ease-in-out infinite;
+        }
+
+        @keyframes ringExpand {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.15;
+            }
+            25% {
+                transform: scale(1.4);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1);
+                opacity: 0.15;
+            }
+            75% {
+                transform: scale(1.4);
+                opacity: 0;
+            }
+        }
+
+        /* Breathing Phase Indicator */
+        .breath-phase {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 20;
+        }
+
+        .phase-text {
+            font-size: 1.2em;
+            color: rgba(180, 190, 170, 0.6);
+            letter-spacing: 4px;
+            opacity: 0;
+            animation: phaseChange 16s ease-in-out infinite;
+        }
+
+        @keyframes phaseChange {
+            0%, 100% { opacity: 0; }
+            5%, 20% { opacity: 1; }
+            25%, 30% { opacity: 0.5; }
+            35%, 55% { opacity: 1; }
+            60%, 65% { opacity: 0.5; }
+            70%, 95% { opacity: 0; }
+        }
+
+        /* Welcome Text */
+        .welcome-container {
+            position: absolute;
+            top: 8%;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            opacity: 0;
+            animation: gentleFadeIn 10s ease-out 3s forwards;
+        }
+
+        @keyframes gentleFadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .greeting {
+            font-size: 2.2em;
+            font-weight: 300;
+            color: rgba(200, 210, 190, 0.9);
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 0.9em;
+            color: rgba(180, 190, 170, 0.7);
+            letter-spacing: 3px;
+        }
+
+        /* Biometric Display */
+        .biometric-flow {
+            position: absolute;
+            width: 90%;
+            max-width: 900px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            animation: gentleFadeIn 12s ease-out 6s forwards;
+        }
+
+        .bio-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .bio-element {
+            position: relative;
+        }
+
+        .bio-label {
+            font-size: 0.85em;
+            color: rgba(180, 190, 170, 0.6);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .bio-visualization {
+            position: relative;
+            height: 60px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Heart Rate with Variability */
+        .heartbeat-container {
+            width: 100%;
+            height: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .heartbeat-line {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(220, 180, 160, 0.3) 50%, 
+                transparent 100%);
+            position: absolute;
+            top: 50%;
+        }
+
+        .ecg-wave {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.6;
+        }
+
+        .pulse {
+            position: absolute;
+            width: 100px;
+            height: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(220, 180, 160, 0.8) 50%,
+                transparent 100%);
+            animation: pulseMove 4s linear infinite;
+        }
+
+        @keyframes pulseMove {
+            from {
+                transform: translateX(-100px) translateY(-50%);
+            }
+            to {
+                transform: translateX(calc(100% + 100px)) translateY(-50%);
+            }
+        }
+
+        .heart-value {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.8em;
+            color: rgba(220, 180, 160, 0.8);
+            font-weight: 300;
+        }
+
+        .heart-unit {
+            font-size: 0.5em;
+            color: rgba(220, 180, 160, 0.5);
+            margin-left: 5px;
+        }
+
+        .hrv-indicator {
+            position: absolute;
+            right: 0;
+            bottom: -20px;
+            font-size: 0.75em;
+            color: rgba(180, 190, 170, 0.5);
+        }
+
+        /* Oxygen Saturation */
+        .oxygen-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .oxygen-level {
+            height: 100%;
+            width: 98%;
+            background: linear-gradient(90deg,
+                rgba(130, 180, 200, 0.4) 0%,
+                rgba(147, 168, 145, 0.4) 100%);
+            border-radius: 4px;
+            transition: width 4s ease-in-out;
+        }
+
+        .oxygen-value {
+            position: absolute;
+            right: 0;
+            top: -25px;
+            font-size: 1.5em;
+            color: rgba(130, 180, 200, 0.8);
+        }
+
+        /* Stress Level */
+        .stress-flow {
+            width: 100%;
+            height: 40px;
+            position: relative;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .stress-liquid {
+            position: absolute;
+            width: 68%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                rgba(150, 120, 100, 0.3) 0%,
+                rgba(130, 140, 120, 0.3) 100%);
+            border-radius: 20px;
+            animation: stressDecrease 180s ease-in-out forwards;
+        }
+
+        @keyframes stressDecrease {
+            0% {
+                width: 68%;
+                background: linear-gradient(90deg,
+                    rgba(180, 120, 100, 0.4) 0%,
+                    rgba(160, 110, 90, 0.4) 100%);
+            }
+            100% {
+                width: 22%;
+                background: linear-gradient(90deg,
+                    rgba(120, 140, 130, 0.3) 0%,
+                    rgba(130, 150, 140, 0.3) 100%);
+            }
+        }
+
+        .stress-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .stress-percentage {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.9em;
+            color: rgba(180, 190, 170, 0.6);
+        }
+
+        /* Breathing Depth */
+        .breath-depth-chart {
+            width: 100%;
+            height: 60px;
+            position: relative;
+            border-left: 1px solid rgba(180, 190, 170, 0.2);
+            border-bottom: 1px solid rgba(180, 190, 170, 0.2);
+        }
+
+        .depth-wave {
+            stroke: rgba(147, 168, 145, 0.5);
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+        }
+
+        .depth-value {
+            position: absolute;
+            right: 0;
+            top: 0;
+            font-size: 1.2em;
+            color: rgba(147, 168, 145, 0.8);
+        }
+
+        /* Nervous System Balance */
+        .balance-meter {
+            width: 200px;
+            height: 6px;
+            background: linear-gradient(90deg,
+                rgba(180, 120, 100, 0.3) 0%,
+                rgba(147, 168, 145, 0.3) 50%,
+                rgba(130, 180, 200, 0.3) 100%);
+            border-radius: 3px;
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .balance-indicator {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(200, 210, 190, 0.8);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: balanceShift 32s ease-in-out infinite;
+            box-shadow: 0 0 10px rgba(200, 210, 190, 0.4);
+        }
+
+        @keyframes balanceShift {
+            0%, 100% { left: 35%; }
+            50% { left: 65%; }
+        }
+
+        .balance-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 0.75em;
+            color: rgba(180, 190, 170, 0.5);
+        }
+
+        /* Breathing Pattern Graph */
+        .breathing-graph {
+            position: absolute;
+            bottom: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 100px;
+            opacity: 0;
+            animation: gentleFadeIn 12s ease-out 8s forwards;
+        }
+
+        .graph-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            border-left: 1px solid rgba(180, 190, 170, 0.1);
+            border-bottom: 1px solid rgba(180, 190, 170, 0.1);
+        }
+
+        .breath-curve {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+        }
+
+        /* Neural Harmony Indicator */
+        .neural-harmony {
+            position: absolute;
+            top: 50%;
+            right: 5%;
+            transform: translateY(-50%);
+            width: 200px;
+            opacity: 0;
+            animation: gentleFadeIn 12s ease-out 7s forwards;
+        }
+
+        .harmony-circle {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .harmony-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 1px solid rgba(147, 168, 145, 0.2);
+            animation: harmonySpin 45s linear infinite;
+        }
+
+        @keyframes harmonySpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .harmony-center {
+            position: absolute;
+            width: 40%;
+            height: 40%;
+            top: 30%;
+            left: 30%;
+            background: radial-gradient(circle,
+                rgba(147, 168, 145, 0.4) 0%,
+                transparent 100%);
+            border-radius: 50%;
+            animation: harmonyPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes harmonyPulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.6;
+            }
+        }
+
+        .harmony-label {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85em;
+            color: rgba(180, 190, 170, 0.6);
+            letter-spacing: 2px;
+        }
+
+        .harmony-value {
+            font-size: 1.8em;
+            color: rgba(147, 168, 145, 0.8);
+            margin-top: 10px;
+        }
+
+        /* Time Flow */
+        .time-flow {
+            position: absolute;
+            top: 5%;
+            right: 5%;
+            text-align: right;
+            opacity: 0;
+            animation: gentleFadeIn 10s ease-out 4s forwards;
+        }
+
+        .session-timer {
+            font-size: 2.5em;
+            color: rgba(180, 190, 170, 0.3);
+            font-weight: 300;
+            letter-spacing: 5px;
+        }
+
+        .session-label {
+            font-size: 0.75em;
+            color: rgba(180, 190, 170, 0.4);
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        /* Respiratory Rate Display */
+        .respiratory-rate {
+            position: absolute;
+            top: 30%;
+            left: 5%;
+            opacity: 0;
+            animation: gentleFadeIn 12s ease-out 9s forwards;
+        }
+
+        .resp-value {
+            font-size: 3em;
+            color: rgba(147, 168, 145, 0.3);
+            font-weight: 300;
+        }
+
+        .resp-label {
+            font-size: 0.75em;
+            color: rgba(180, 190, 170, 0.5);
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        /* Coherence Score */
+        .coherence-display {
+            position: absolute;
+            bottom: 10%;
+            left: 5%;
+            opacity: 0;
+            animation: gentleFadeIn 12s ease-out 10s forwards;
+        }
+
+        .coherence-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                rgba(147, 168, 145, 0.4) 0deg,
+                rgba(147, 168, 145, 0.4) 280deg,
+                rgba(100, 100, 100, 0.1) 280deg
+            );
+            position: relative;
+            animation: coherenceIncrease 120s ease-out forwards;
+        }
+
+        @keyframes coherenceIncrease {
+            from {
+                background: conic-gradient(
+                    from 0deg,
+                    rgba(147, 168, 145, 0.4) 0deg,
+                    rgba(147, 168, 145, 0.4) 180deg,
+                    rgba(100, 100, 100, 0.1) 180deg
+                );
+            }
+            to {
+                background: conic-gradient(
+                    from 0deg,
+                    rgba(147, 168, 145, 0.4) 0deg,
+                    rgba(147, 168, 145, 0.4) 340deg,
+                    rgba(100, 100, 100, 0.1) 340deg
+                );
+            }
+        }
+
+        .coherence-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5em;
+            color: rgba(147, 168, 145, 0.8);
+        }
+
+        .coherence-label {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.75em;
+            color: rgba(180, 190, 170, 0.5);
+            letter-spacing: 2px;
+        }
+
+        /* Harmonic Waves */
+        .harmonic-waves {
+            position: absolute;
+            width: 100%;
+            height: 150px;
+            bottom: 0;
+            left: 0;
+            opacity: 0;
+            animation: gentleFadeIn 15s ease-out 12s forwards;
+        }
+
+        .wave-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.2;
+        }
+
+        .wave {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg,
+                transparent 0%,
+                rgba(147, 168, 145, 0.08) 50%,
+                transparent 100%);
+            animation: waveFlow 40s linear infinite;
+        }
+
+        @keyframes waveFlow {
+            0% {
+                transform: translateX(-100%) scaleY(1);
+            }
+            50% {
+                transform: translateX(0) scaleY(1.2);
+            }
+            100% {
+                transform: translateX(100%) scaleY(1);
+            }
+        }
+
+        /* Particle Field */
+        .particle-field {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .organic-particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(200, 210, 190, 0.2);
+            border-radius: 50%;
+            animation: floatUp 60s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            5% {
+                opacity: 0.2;
+            }
+            95% {
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(30px);
+                opacity: 0;
+            }
+        }
+
+        /* System Status */
+        .system-status {
+            position: absolute;
+            bottom: 2%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75em;
+            color: rgba(180, 190, 170, 0.25);
+            letter-spacing: 3px;
+            opacity: 0;
+            animation: gentleFadeIn 12s ease-out 15s forwards;
+        }
+
+        /* Soft Glow */
+        .soft-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle,
+                rgba(147, 168, 145, 0.04) 0%,
+                transparent 60%);
+            pointer-events: none;
+            animation: glowPulse 16s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                opacity: 0.3;
+                transform: translate(-50%, -50%) scale(0.9);
+            }
+            25% {
+                opacity: 0.6;
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+            50% {
+                opacity: 0.3;
+                transform: translate(-50%, -50%) scale(0.9);
+            }
+            75% {
+                opacity: 0.6;
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Organic Background -->
+    <div class="organic-gradient"></div>
+    
+    <!-- Living Canvas -->
+    <canvas id="nature-canvas"></canvas>
+    
+    <!-- Soft Glow -->
+    <div class="soft-glow"></div>
+    
+    <!-- Main Container -->
+    <div class="harmony-container">
+        <!-- Welcome -->
+        <div class="welcome-container">
+            <h1 class="greeting">WELCOME, FAWZI</h1>
+            <p class="subtitle">YOUR HARMONY SESSION BEGINS</p>
+        </div>
+        
+        <!-- Central Breathing Core -->
+        <div class="breathing-core">
+            <div class="breath-circle"></div>
+            <div class="breath-ring"></div>
+            <div class="breath-ring" style="animation-delay: 4s;"></div>
+            <div class="breath-ring" style="animation-delay: 8s;"></div>
+            
+            <div class="breath-phase">
+                <div class="phase-text" id="breath-phase">INHALE</div>
+            </div>
+        </div>
+        
+        <!-- Biometric Flow -->
+        <div class="biometric-flow">
+            <div class="bio-grid">
+                <!-- Heart Rate with Variability -->
+                <div class="bio-element">
+                    <div class="bio-label">Heart Rhythm & Variability</div>
+                    <div class="heartbeat-container">
+                        <svg class="ecg-wave" id="ecg-wave">
+                            <polyline points="0,40 20,40 25,20 30,60 35,40 100,40" 
+                                     stroke="rgba(220, 180, 160, 0.4)" 
+                                     stroke-width="1" 
+                                     fill="none" 
+                                     stroke-linecap="round"/>
+                        </svg>
+                        <div class="heartbeat-line">
+                            <div class="pulse"></div>
+                            <div class="pulse" style="animation-delay: 1.2s;"></div>
+                            <div class="pulse" style="animation-delay: 2.4s;"></div>
+                        </div>
+                        <span class="heart-value" id="heart-value">74<span class="heart-unit">BPM</span></span>
+                        <span class="hrv-indicator" id="hrv-value">HRV: 45ms</span>
+                    </div>
+                </div>
+                
+                <!-- Oxygen Saturation -->
+                <div class="bio-element">
+                    <div class="bio-label">Oxygen Saturation</div>
+                    <div class="bio-visualization">
+                        <div class="oxygen-bar">
+                            <div class="oxygen-level" id="oxygen-level"></div>
+                        </div>
+                        <span class="oxygen-value" id="oxygen-value">98%</span>
+                    </div>
+                </div>
+                
+                <!-- Stress Level -->
+                <div class="bio-element">
+                    <div class="bio-label">Cortisol Response</div>
+                    <div class="bio-visualization">
+                        <div class="stress-flow">
+                            <div class="stress-liquid" id="stress-liquid"></div>
+                            <canvas class="stress-particles" id="stress-particles"></canvas>
+                            <span class="stress-percentage" id="stress-percentage">68%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Breathing Depth -->
+                <div class="bio-element">
+                    <div class="bio-label">Breathing Depth</div>
+                    <div class="breath-depth-chart">
+                        <svg width="100%" height="100%">
+                            <path class="depth-wave" id="depth-wave" d="M 0,50 Q 50,20 100,50 T 200,50" />
+                        </svg>
+                        <span class="depth-value" id="depth-value">85%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Nervous System Balance -->
+            <div class="bio-element" style="margin-top: 30px;">
+                <div class="bio-label">Autonomic Balance</div>
+                <div class="balance-meter">
+                    <div class="balance-indicator"></div>
+                </div>
+                <div class="balance-labels">
+                    <span>Sympathetic</span>
+                    <span>Balanced</span>
+                    <span>Parasympathetic</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Breathing Pattern Graph -->
+        <div class="breathing-graph">
+            <div class="graph-container">
+                <canvas class="breath-curve" id="breath-curve"></canvas>
+            </div>
+        </div>
+        
+        <!-- Neural Harmony -->
+        <div class="neural-harmony">
+            <div class="harmony-circle">
+                <div class="harmony-ring"></div>
+                <div class="harmony-ring" style="animation-direction: reverse; animation-duration: 35s;"></div>
+                <div class="harmony-center"></div>
+            </div>
+            <div class="harmony-label">NEURAL COHERENCE</div>
+            <div class="harmony-value" id="harmony-value">72%</div>
+        </div>
+        
+        <!-- Respiratory Rate -->
+        <div class="respiratory-rate">
+            <div class="resp-value" id="resp-rate">4.5</div>
+            <div class="resp-label">BREATHS PER MINUTE</div>
+        </div>
+        
+        <!-- Coherence Display -->
+        <div class="coherence-display">
+            <div class="coherence-circle">
+                <div class="coherence-text" id="coherence-score">78%</div>
+            </div>
+            <div class="coherence-label">CARDIAC COHERENCE</div>
+        </div>
+        
+        <!-- Time Flow -->
+        <div class="time-flow">
+            <div class="session-timer" id="session-timer">00:00</div>
+            <div class="session-label">SESSION DURATION</div>
+        </div>
+        
+        <!-- Harmonic Waves -->
+        <div class="harmonic-waves">
+            <div class="wave-layer">
+                <div class="wave"></div>
+            </div>
+            <div class="wave-layer" style="animation-delay: 10s;">
+                <div class="wave" style="opacity: 0.15;"></div>
+            </div>
+            <div class="wave-layer" style="animation-delay: 20s;">
+                <div class="wave" style="opacity: 0.1;"></div>
+            </div>
+        </div>
+        
+        <!-- Particle Field -->
+        <div class="particle-field" id="particle-field"></div>
+        
+        <!-- System Status -->
+        <div class="system-status">EDEN SYSTEM • BIOMORPHIC RESONANCE ACTIVE • FAWZI'S NEURAL SIGNATURE RECOGNIZED</div>
+    </div>
+    
+    <script>
+        // Living Canvas - Organic Patterns
+        const canvas = document.getElementById('nature-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        // Organic Growth Pattern - Much Slower
+        class OrganicForm {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.angle = Math.random() * Math.PI * 2;
+                this.radius = 0;
+                this.maxRadius = Math.random() * 80 + 40;
+                this.growthRate = Math.random() * 0.05 + 0.02; // Much slower
+                this.branches = [];
+                this.opacity = 0;
+            }
+            
+            grow() {
+                if (this.radius < this.maxRadius) {
+                    this.radius += this.growthRate;
+                    this.opacity = Math.min(0.2, this.opacity + 0.0005);
+                    
+                    // Create branches rarely
+                    if (Math.random() < 0.001 && this.branches.length < 3) {
+                        this.branches.push({
+                            angle: this.angle + (Math.random() - 0.5) * Math.PI / 3,
+                            length: 0,
+                            maxLength: Math.random() * 20 + 10
+                        });
+                    }
+                    
+                    // Grow branches very slowly
+                    this.branches.forEach(branch => {
+                        if (branch.length < branch.maxLength) {
+                            branch.length += 0.1;
+                        }
+                    });
+                } else {
+                    // Very slow fade
+                    this.opacity = Math.max(0, this.opacity - 0.0001);
+                }
+            }
+            
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.strokeStyle = 'rgba(147, 168, 145, 0.2)';
+                ctx.lineWidth = 0.5;
+                
+                // Main form
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.stroke();
+                
+                // Draw branches
+                this.branches.forEach(branch => {
+                    ctx.beginPath();
+                    ctx.moveTo(
+                        this.x + Math.cos(branch.angle) * this.radius,
+                        this.y + Math.sin(branch.angle) * this.radius
+                    );
+                    ctx.lineTo(
+                        this.x + Math.cos(branch.angle) * (this.radius + branch.length),
+                        this.y + Math.sin(branch.angle) * (this.radius + branch.length)
+                    );
+                    ctx.stroke();
+                });
+                
+                ctx.restore();
+            }
+        }
+        
+        const organicForms = [];
+        
+        // Create new forms very rarely
+        setInterval(() => {
+            if (organicForms.length < 3) {
+                organicForms.push(new OrganicForm(
+                    Math.random() * canvas.width,
+                    Math.random() * canvas.height
+                ));
+            }
+        }, 15000);
+        
+        // Animate organic forms
+        function animateOrganicForms() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            organicForms.forEach((form, index) => {
+                form.grow();
+                form.draw();
+                
+                // Remove faded forms
+                if (form.opacity <= 0) {
+                    organicForms.splice(index, 1);
+                }
+            });
+            
+            requestAnimationFrame(animateOrganicForms);
+        }
+        animateOrganicForms();
+        
+        // Floating Particles - Much Slower
+        const particleField = document.getElementById('particle-field');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'organic-particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 60 + 's';
+            particle.style.animationDuration = (60 + Math.random() * 30) + 's';
+            particleField.appendChild(particle);
+        }
+        
+        // Breathing Phase Text
+        const breathPhase = document.getElementById('breath-phase');
+        const breathingCycle = [
+            { text: 'INHALE', duration: 4000 },
+            { text: 'HOLD', duration: 2000 },
+            { text: 'EXHALE', duration: 4000 },
+            { text: 'PAUSE', duration: 6000 }
+        ];
+        let currentPhase = 0;
+        
+        function updateBreathPhase() {
+            breathPhase.textContent = breathingCycle[currentPhase].text;
+            currentPhase = (currentPhase + 1) % breathingCycle.length;
+        }
+        
+        // Cycle through breathing phases with realistic timing
+        updateBreathPhase();
+        let phaseTimeout;
+        function scheduleNextPhase() {
+            const duration = breathingCycle[currentPhase === 0 ? 3 : currentPhase - 1].duration;
+            phaseTimeout = setTimeout(() => {
+                updateBreathPhase();
+                scheduleNextPhase();
+            }, duration);
+        }
+        scheduleNextPhase();
+        
+        // Heart Rate Variability - Realistic Changes
+        const heartValue = document.getElementById('heart-value');
+        const hrvValue = document.getElementById('hrv-value');
+        let currentHeartRate = 74;
+        let targetHeartRate = 58;
+        let currentHRV = 45;
+        
+        setInterval(() => {
+            // Heart rate decreases gradually with breathing
+            if (currentHeartRate > targetHeartRate) {
+                currentHeartRate -= Math.random() * 0.3;
+            } else {
+                // Natural variation
+                currentHeartRate += (Math.random() - 0.5) * 0.2;
+            }
+            
+            // HRV increases as relaxation deepens
+            if (currentHRV < 65) {
+                currentHRV += Math.random() * 0.5;
+            } else {
+                currentHRV += (Math.random() - 0.5) * 0.3;
+            }
+            
+            heartValue.innerHTML = Math.round(currentHeartRate) + '<span class="heart-unit">BPM</span>';
+            hrvValue.textContent = 'HRV: ' + Math.round(currentHRV) + 'ms';
+        }, 4000);
+        
+        // Oxygen Saturation - Subtle Changes
+        const oxygenValue = document.getElementById('oxygen-value');
+        const oxygenLevel = document.getElementById('oxygen-level');
+        let currentOxygen = 98;
+        
+        setInterval(() => {
+            // Oxygen improves with deep breathing
+            if (currentOxygen < 99) {
+                currentOxygen += Math.random() * 0.2;
+            } else {
+                currentOxygen = 99 + (Math.random() - 0.5) * 0.1;
+            }
+            
+            oxygenValue.textContent = currentOxygen.toFixed(1) + '%';
+            oxygenLevel.style.width = currentOxygen + '%';
+        }, 8000);
+        
+        // Stress Percentage - Gradual Decrease
+        const stressPercentage = document.getElementById('stress-percentage');
+        let currentStress = 68;
+        
+        setInterval(() => {
+            if (currentStress > 22) {
+                currentStress -= Math.random() * 0.8;
+            } else {
+                currentStress = Math.max(20, currentStress - Math.random() * 0.1);
+            }
+            
+            stressPercentage.textContent = Math.round(currentStress) + '%';
+        }, 6000);
+        
+        // Breathing Depth
+        const depthValue = document.getElementById('depth-value');
+        let currentDepth = 85;
+        
+        setInterval(() => {
+            // Depth increases with practice
+            if (currentDepth < 95) {
+                currentDepth += Math.random() * 0.5;
+            } else {
+                currentDepth = 95 + (Math.random() - 0.5);
+            }
+            
+            depthValue.textContent = Math.round(currentDepth) + '%';
+        }, 5000);
+        
+        // Neural Harmony - Gradual Increase
+        const harmonyValue = document.getElementById('harmony-value');
+        let currentHarmony = 72;
+        
+        setInterval(() => {
+            if (currentHarmony < 92) {
+                currentHarmony += Math.random() * 0.6;
+            } else {
+                currentHarmony = 92 + (Math.random() - 0.5);
+            }
+            
+            harmonyValue.textContent = Math.round(currentHarmony) + '%';
+        }, 7000);
+        
+        // Respiratory Rate - Realistic
+        const respRate = document.getElementById('resp-rate');
+        let currentRespRate = 4.5;
+        
+        setInterval(() => {
+            // Breathing slows down
+            if (currentRespRate > 3.8) {
+                currentRespRate -= Math.random() * 0.1;
+            } else {
+                currentRespRate = 3.8 + (Math.random() - 0.5) * 0.1;
+            }
+            
+            respRate.textContent = currentRespRate.toFixed(1);
+        }, 16000); // Updates with breathing cycle
+        
+        // Coherence Score
+        const coherenceScore = document.getElementById('coherence-score');
+        let currentCoherence = 78;
+        
+        setInterval(() => {
+            if (currentCoherence < 94) {
+                currentCoherence += Math.random() * 0.4;
+            } else {
+                currentCoherence = 94 + (Math.random() - 0.5) * 0.5;
+            }
+            
+            coherenceScore.textContent = Math.round(currentCoherence) + '%';
+        }, 8000);
+        
+        // Session Timer
+        const sessionTimer = document.getElementById('session-timer');
+        let seconds = 0;
+        
+        setInterval(() => {
+            seconds++;
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            sessionTimer.textContent = 
+                (mins < 10 ? '0' : '') + mins + ':' + 
+                (secs < 10 ? '0' : '') + secs;
+        }, 1000);
+        
+        // Breathing Curve Visualization
+        const breathCurve = document.getElementById('breath-curve');
+        const bcCtx = breathCurve.getContext('2d');
+        
+        function resizeBreathCurve() {
+            breathCurve.width = breathCurve.offsetWidth;
+            breathCurve.height = breathCurve.offsetHeight;
+        }
+        resizeBreathCurve();
+        
+        let breathProgress = 0;
+        function drawBreathingCurve() {
+            bcCtx.clearRect(0, 0, breathCurve.width, breathCurve.height);
+            bcCtx.strokeStyle = 'rgba(147, 168, 145, 0.3)';
+            bcCtx.lineWidth = 2;
+            bcCtx.beginPath();
+            
+            for (let x = 0; x < breathCurve.width; x += 2) {
+                const phase = (x / breathCurve.width + breathProgress) * Math.PI * 2;
+                const y = breathCurve.height / 2 + Math.sin(phase * 0.25) * 30;
+                
+                if (x === 0) {
+                    bcCtx.moveTo(x, y);
+                } else {
+                    bcCtx.lineTo(x, y);
+                }
+            }
+            
+            bcCtx.stroke();
+            breathProgress += 0.001;
+            
+            requestAnimationFrame(drawBreathingCurve);
+        }
+        drawBreathingCurve();
+        
+        // Stress Particles - Very Subtle
+        const stressCanvas = document.getElementById('stress-particles');
+        const sCtx = stressCanvas.getContext('2d');
+        
+        function resizeStressCanvas() {
+            stressCanvas.width = stressCanvas.offsetWidth;
+            stressCanvas.height = stressCanvas.offsetHeight;
+        }
+        resizeStressCanvas();
+        
+        class StressParticle {
+            constructor() {
+                this.x = Math.random() * stressCanvas.width;
+                this.y = Math.random() * stressCanvas.height;
+                this.vx = (Math.random() - 0.5) * 0.2;
+                this.vy = (Math.random() - 0.5) * 0.2;
+                this.size = Math.random() * 1.5 + 0.5;
+                this.opacity = Math.random() * 0.3;
+            }
+            
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                
+                // Very slow fade
+                this.opacity *= 0.9995;
+                
+                // Wrap around
+                if (this.x < 0) this.x = stressCanvas.width;
+                if (this.x > stressCanvas.width) this.x = 0;
+                if (this.y < 0) this.y = stressCanvas.height;
+                if (this.y > stressCanvas.height) this.y = 0;
+            }
+            
+            draw() {
+                sCtx.save();
+                sCtx.globalAlpha = this.opacity;
+                sCtx.fillStyle = 'rgba(150, 120, 100, 0.4)';
+                sCtx.beginPath();
+                sCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                sCtx.fill();
+                sCtx.restore();
+            }
+        }
+        
+        const stressParticles = [];
+        for (let i = 0; i < 15; i++) {
+            stressParticles.push(new StressParticle());
+        }
+        
+        function animateStressParticles() {
+            sCtx.clearRect(0, 0, stressCanvas.width, stressCanvas.height);
+            
+            stressParticles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            
+            requestAnimationFrame(animateStressParticles);
+        }
+        animateStressParticles();
+        
+        // System logs for immersion
+        console.log('EDEN System Initialized');
+        console.log('Biometric baseline established for Fawzi');
+        console.log('Current stress level: 68% - Initiating harmonization protocol');
+        console.log('Breathing pattern: Synchronizing to optimal 4.5 breaths per minute');
+        console.log('Neural coherence increasing...');
+        console.log('Generating personalized harmonic frequencies based on historical data');
+    </script>
+</body>
+</html>
